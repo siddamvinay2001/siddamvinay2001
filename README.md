@@ -90,13 +90,5 @@ Contributions to [**Portainer**](https://github.com/portainer/portainer) - the p
 | [#13220](https://github.com/portainer/portainer/pull/13220) | **fix(swarm): detect async deploy failures instead of reporting success** | Docker Swarm accepts deploy requests asynchronously and returns before images are pulled or tasks scheduled. Added polling on the real deployment status (via `WaitForStatus`) and taught `getServiceStatus` to treat `rejected` tasks as errors - so failed deployments no longer report false success. |
 | [#13218](https://github.com/portainer/portainer/pull/13218) | **fix(ui): truncate published ports list with show more badge** | Reworked the Containers list "Published Ports" column to show the first three ports inline and collapse the rest into a `+N more` badge with a tooltip - reusing existing components, no new styles. Ported upstream for release **2.44.0**. |
  
-#### 🟡 Open
-| PR | Contribution | Impact |
-|----|-------------|--------|
-| [#13236](https://github.com/portainer/portainer/pull/13236) | **fix(kubernetes): re-read local service account token on each request** | Local K8s environments cached the service account token at proxy creation; once Kubernetes rotated it on disk, every admin request returned 401 and the cluster showed unreachable until the pod was restarted. Now re-reads the token file per request, falling back to the last known value on read failure. |
-| [#13237](https://github.com/portainer/portainer/pull/13237) | **fix(stacks): strip surrounding quotes from stack env values** | A quoted numeric stack env value (e.g. `API_PORT="8005"`) used in a port mapping broke redeploy for non-admins on standalone and for everyone on Swarm. Added `UnquoteEnvValue` to normalize values the same way `docker compose` reads env files. |
-| [#13238](https://github.com/portainer/portainer/pull/13238) | **fix(images): send agent target header when removing swarm images** | On a multi-node Docker Swarm, removing unused images from the UI silently did nothing - the node target got dropped before the delete request was sent. Fixed by keeping node info attached to each image on removal. |
-| [#13221](https://github.com/portainer/portainer/pull/13221) | **fix(containers): prevent page reset on window focus** | Switching away from and back to the Portainer tab reset the Containers list to page 1, losing your place. Disabled auto page-reset on the background refresh triggered by tab focus. |
-
 
 <p align="center"><i>Always open to interesting problems and collaboration.</i></p>
